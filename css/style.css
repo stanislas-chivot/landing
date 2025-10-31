@@ -1,0 +1,141 @@
+@import url("https://fonts.googleapis.com/css?family=Lora|Roboto");
+
+@import url("components/container.css");
+@import url("components/avatar.css");
+@import url("components/button.css");
+@import url("components/banner.css");
+@import url("components/card.css");
+
+body {
+  font-family: 'Lora', serif;
+  font-size: 18px;
+  background-color: rgb(240, 240, 240); 
+  color: black;                           
+}
+
+h1, h2, h3 {
+  font-family: 'Roboto', sans-serif;
+  font-weight: bold;
+  color: #4DB8B0; 
+
+a {
+	text-decoration: none;
+}
+
+/* === Palette & base === */
+:root{
+  --bg: #f5eaea;          /* rose très pâle (fond) */
+  --teal: #37b6ad;        /* vert canard (titres, boutons) */
+  --coral: #ff8f80;       /* corail (soulignement inputs / bordures) */
+  --text: #1f2a2e;        /* quasi noir */
+  --muted: #2fa39b;       /* teinte pour hints */
+  --shadow: 0 8px 22px rgba(0,0,0,.08);
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body{
+  margin:0;
+  font-family: "Roboto", system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.survey{
+  max-width: 980px;
+  margin: 0 auto 40px;
+  padding: 0 16px 40px;
+}
+
+.progress{
+  position: sticky;
+  top: 0;
+  height: 6px;
+  background: transparent;
+  z-index: 2;
+}
+.progress-bar{
+  --total: 4;                 
+  display:block;
+  height: 6px;
+  width: calc((var(--step) / var(--total)) * 100%);
+  background: var(--teal);
+  box-shadow: 0 1px 0 rgba(0,0,0,.06);
+  transition: width .35s ease;
+}
+
+
+form{
+  margin-top: 10px;
+  background: rgba(255,255,255,0.55);
+  border: 1px solid rgba(55,182,173,.25);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px;
+}
+
+.step{ display:none; padding: 18px 12px 28px; }
+.step.step-active{ display:block; }
+
+legend{
+  font-size: clamp(20px, 3vw, 30px);
+  color: var(--teal);
+  margin: 0 0 18px 0;
+  font-weight: 600;
+}
+.q-nb{
+  color: var(--muted);
+  margin-right: 8px;
+}
+
+
+.input-wrap{
+  display:block;
+  max-width: 680px;
+}
+.input-wrap input[type="text"],
+.input-wrap input[type="email"]{
+  width:100%;
+  font-size: clamp(20px, 3.2vw, 34px);
+  line-height: 1.35;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: rgba(31,42,46,.9);
+  padding: 4px 0 10px 0;
+}
+.input-wrap input::placeholder{
+  color: rgba(255,143,128,.45); 
+}
+.underline{
+  display:block;
+  height: 2px;
+  width:100%;
+  background: var(--coral);
+  transform-origin: left;
+  transform: scaleX(.2);
+  transition: transform .25s ease;
+}
+.input-wrap:focus-within .underline{ transform: scaleX(1); }
+
+.choices{
+  display: grid;
+  gap: 12px;
+  max-width: 420px;
+}
+.choice{
+  border: 1.5px solid rgba(255,143,128,.6);
+  background: rgba(255,143,128,.08);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform .08s ease, box-shadow .2s ease, background .2s ease;
+}
+.choice:hover{ transform:
+

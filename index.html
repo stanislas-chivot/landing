@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Rugby Information</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+   <div class="banner"> 
+    <div class="container">
+    	<h1>Here is a website to improve your rugby skills</h1>
+    	<h2>Let's reach a great rugby level</h2>
+    	<a href="" class="btn-blue">Start now our programm</a>
+
+    </div>
+
+
+   </div>
+
+
+   <div class="container">
+
+	    
+	    <h2>1. Container</h2>
+
+	    <p>Rugby is a complex sport which requires many different skills (pace, physicality, mentality, strategy and technicity). Therefore this website is designed to provide you with lessons in order to focus on your rugby and to become a better rugbyman.  </p>
+
+	    <h2>How to play like your favourite rugby player</h2>
+	    <img class="avatar" src="images/Antoine-Dupont.jpeg" alt="Fighting Spirit">
+
+	    <h2>Current results</h2>
+	    <a href="https://top14.lnr.fr/classement" class="btn-blue">Ranking Top 14</a>
+
+		<h2>Different rugby mentalities</h2>
+        <div class="cards">
+		    
+		    <div class="card">
+		    	<img src="images/top14.jpg" alt="Victory">
+		    	<h3>Victory</h3>
+		    </div>
+		    <div class="card">
+		    	<img src="images/defaite.jpg" alt="Loss">
+		    	<h3>Loss</h3>
+		    </div>
+		    <div class="card">
+		    	<img src="images/transmission.jpg" alt="What matters is friendship">
+		    	<h3>What matters is friendship</h3>
+		    </div>
+        </div>
+
+
+
+  <main class="survey">
+    <div class="progress"><span class="progress-bar" style="--step:1;"></span></div>
+
+    <form id="rugbyForm" novalidate>
+      <fieldset class="step step-active" data-step="1">
+        <legend><span class="q-nb">1 →</span> Which qualities do you prefer in rugby games ?</legend>
+
+        <label class="input-wrap">
+          <input type="text" name="qualities" autocomplete="off" required
+                 placeholder="Type your answer here..." />
+          <span class="underline"></span>
+        </label>
+
+        <div class="actions">
+          <button type="button" class="btn next">OK</button>
+          <span class="hint">press Enter ↵</span>
+        </div>
+      </fieldset>
+
+      <fieldset class="step" data-step="2">
+        <legend><span class="q-nb">2 →</span> Who is your favourite player ?</legend>
+
+        <label class="input-wrap">
+          <input type="text" name="favourite_player" autocomplete="off" required
+                 placeholder="Type your answer here..." />
+          <span class="underline"></span>
+        </label>
+
+        <div class="actions">
+          <button type="button" class="btn prev">← Back</button>
+          <button type="button" class="btn next">OK</button>
+          <span class="hint">press Enter ↵</span>
+        </div>
+      </fieldset>
+
+      <fieldset class="step" data-step="3">
+        <legend><span class="q-nb">3 →</span> Which post do you play ?</legend>
+
+        <div class="choices">
+          <label class="choice">
+            <input type="radio" name="post" value="Forward" required />
+            <span class="key">A</span> Forward
+          </label>
+
+          <label class="choice">
+            <input type="radio" name="post" value="Backward" />
+            <span class="key">B</span> Backward
+          </label>
+
+          <label class="choice">
+            <input type="radio" name="post" value="Both" />
+            <span class="key">C</span> Both
+          </label>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn prev">← Back</button>
+          <button type="button" class="btn next">OK</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="step" data-step="4">
+        <legend><span class="q-nb">4 →</span> Write your email</legend>
+
+        <label class="input-wrap">
+          <input type="email" name="email" autocomplete="email" required
+                 placeholder="name@example.com" />
+          <span class="underline"></span>
+        </label>
+
+        <div class="actions">
+          <button type="button" class="btn prev">← Back</button>
+          <button type="submit" class="btn submit">Submit</button>
+          <span class="hint">press Ctrl + Enter ↵</span>
+        </div>
+
+        <p class="tiny">Never submit passwords! – <a href="#" tabindex="-1">Report abuse</a></p>
+      </fieldset>
+
+      <div class="success" aria-live="polite" hidden>
+        <h3>Thank you! 🎉</h3>
+        <p>Your answers have been recorded.</p>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById('rugbyForm');
+      const steps = Array.from(form.querySelectorAll('.step'));
+      const progressBar = document.querySelector('.progress-bar');
+
+      let current = 0;
+
+      function showStep(i) {
+        steps.forEach(s => s.classList.remove('step-active'));
+        steps[i].classList.add('step-active');
+        progressBar.style.setProperty('--step', i + 1);
+      }
+
+      function stepValid(i) {
+        const inputs = steps[i].querySelectorAll('input[required]');
+        for (const inp of inputs) {
+          if (inp.type === 'radio') {
+            const group = steps[i].querySelectorAll(`input[name="${inp.name}"]`);
+            if (![...group].some(r => r.checked)) return false;
+          } else if (!inp.value.trim()) return false;
+        }
+        return true;
+      }
+
+      function goNext() {
+        if (!stepValid(current)) {
+          const first = steps[current].querySelector('input[required]');
+          first && first.reportValidity && first.reportValidity();
+          return;
+        }
+        if (current < steps.length - 1) {
+          current++;
+          showStep(current);
+          steps[current].querySelector('input')?.focus();
+        }
+      }
+
+      function goPrev() {
+        if (current > 0) {
+          current--;
+          showStep(current);
+          steps[current].querySelector('input')?.focus();
+        }
+      }
+
+      form.addEventListener('click', (e) => {
+        if (e.target.classList.contains('next')) goNext();
+        if (e.target.classList.contains('prev')) goPrev();
+      });
+
+      form.addEventListener('keydown', (e) => {
+        const isSubmitStep = current === steps.length - 1;
+        if (e.key === 'Enter' && !isSubmitStep) {
+          e.preventDefault(); goNext();
+        } else if (e.key === 'Enter' && isSubmitStep && (e.ctrlKey || e.metaKey)) {
+          form.requestSubmit();
+        }
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        form.querySelector('.success').hidden = false;
+        steps.forEach(s => s.remove());
+        document.querySelector('.progress').style.visibility = 'hidden';
+      });
+
+      showStep(current);
+    })();
+  </script>
+
+
+
+  </body>
+ </html>
